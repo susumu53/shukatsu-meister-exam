@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>終活マイスター認定講座 修了試験</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122540;
+      --navy-light: #eef3f9;
+      --gold: #a67c32;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --ng-bg: #fef2f2;
+      --ng-border: #ef4444;
+      --ng-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 24px 16px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #dbe6f5;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    ul.info-list {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+
+    ul.info-list li {
+      margin-bottom: 8px;
+    }
+
+    .privacy-note {
+      background: var(--navy-light);
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      font-size: 20px;
+      padding: 14px 16px;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.18);
+    }
+
+    .error-msg {
+      color: var(--ng-text);
+      font-weight: 700;
+      margin: 8px 0 0;
+      min-height: 1.5em;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 15px 28px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: #8c6626;
+    }
+
+    .btn-block {
+      width: 100%;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .progress-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .progress-count {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .question-meta {
+      display: inline-block;
+      background: var(--navy-light);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0 0 14px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .choice-label:hover {
+      border-color: var(--navy);
+      background: #f8fafc;
+    }
+
+    .choice-label.selected {
+      border-color: var(--navy);
+      background: var(--navy-light);
+      font-weight: 600;
+    }
+
+    .choice-label input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      accent-color: var(--navy);
+    }
+
+    .result-banner {
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+      border: 2px solid;
+    }
+
+    .result-banner.pass {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .result-banner.fail {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    .result-score {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .cert-preview-wrap {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    #cert-canvas {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      display: block;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 6px solid;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left-color: var(--ok-border);
+    }
+
+    .review-item.wrong {
+      border-left-color: var(--ng-border);
+    }
+
+    .review-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .review-badge.correct {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .review-badge.wrong {
+      background: var(--ng-bg);
+      color: var(--ng-text);
+    }
+
+    .review-answer {
+      margin: 10px 0 6px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .review-exp {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="header-title">終活マイスター認定講座 修了試験</h1>
+    <p>全11回 オンライン講座 公式認定テスト（受講・受験無料）</p>
+  </header>
+
+  <main>
+    <!-- 画面1：はじめに -->
+    <section id="screen-start" class="card">
+      <h2>修了試験のご案内</h2>
+      <ul class="info-list">
+        <li><strong>受験料</strong>：完全無料</li>
+        <li><strong>出題形式</strong>：選択式・全20問（制限時間はありません。テキストや動画を見返しながら回答できます）</li>
+        <li><strong>合格基準</strong>：20問中 <strong>14問以上（70％）</strong> の正解で合格（何度でも受験できます）</li>
+        <li><strong>修了証</strong>：合格すると、その場で氏名・合格日・得点・証明番号入りのPDF修了証を発行できます</li>
+      </ul>
+
+      <div class="privacy-note">
+        ご入力いただいたお名前は、合格時の修了証への印字のみに使用します。ブラウザ内だけで処理され、外部サーバーへ送信・保存されることはありません。
+      </div>
+
+      <label class="field-label" for="examinee-name">お名前（修了証に印字する氏名・30文字以内）</label>
+      <input type="text" id="examinee-name" maxlength="30" placeholder="例：山田 花子" autocomplete="name">
+      <p id="name-error" class="error-msg" role="alert"></p>
+
+      <button type="button" id="start-btn" class="btn btn-primary btn-block">修了試験を始める</button>
+    </section>
+
+    <!-- 画面2：問題 -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-bar-wrap">
+        <span id="quiz-examinee">受験者：</span>
+        <span id="progress-text" class="progress-count">回答済み 0 / 20</span>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card">
+        <p id="submit-hint" style="margin: 0 0 14px; color: var(--muted);">全20問に回答すると「採点する」ボタンが押せるようになります。</p>
+        <button type="button" id="submit-btn" class="btn btn-primary btn-block" disabled>採点する</button>
+      </div>
+    </section>
+
+    <!-- 画面3：結果 -->
+    <section id="screen-result" class="hidden">
+      <div id="result-banner" class="result-banner">
+        <div id="result-status" style="font-size: 1.4rem; font-weight: 700;"></div>
+        <div id="result-score" class="result-score"></div>
+        <div id="result-message"></div>
+      </div>
+
+      <div id="cert-section" class="card hidden">
+        <h2>公式修了証の発行</h2>
+        <p id="cert-meta-text" style="margin: 0 0 12px;"></p>
+        <div class="cert-preview-wrap">
+          <canvas id="cert-canvas" width="2000" height="1414"></canvas>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="download-pdf-btn" class="btn btn-primary">PDFをダウンロード</button>
+          <button type="button" id="open-pdf-btn" class="btn btn-gold">PDFを開く</button>
+          <button type="button" id="download-png-btn" class="btn btn-secondary">画像（PNG）で保存</button>
+        </div>
+      </div>
+
+      <div id="retry-wrap" class="card">
+        <button type="button" id="retry-btn" class="btn btn-secondary btn-block">もう一度受験する</button>
+      </div>
+
+      <div class="card">
+        <h2>全20問の採点結果と解説</h2>
+        <div id="review-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本講座および修了証は民間講座の修了を示すものであり、弁護士・税理士・司法書士・行政書士などの国家資格・独占業務を行う資格ではありません。<br>
+    内容基準日：2026年12月9日
+  </footer>
+
+  <script>
+    const CONFIG = {
+      courseName: '終活マイスター認定講座',
+      issuerName: '終活マイスター認定講座 運営事務局',
+      certPrefix: 'SKM',
+      passLine: 14,
+      total: 20
+    };
+
+    // 正解は常に choices[0]（出題時に選択肢・問題順ともシャッフル）
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: '第1回',
+        q: '終活マイスターの対応として適切なものはどれですか。',
+        choices: [
+          '相続税の基礎控除の仕組みを一般論として説明する',
+          '無料であれば個別の相続税額を計算して助言する',
+          '相続人同士が争っているので相手方と交渉する',
+          '報酬を受け取って個別の遺言文案を作成する'
+        ],
+        answer: 0,
+        explanation: '終活マイスターができるのは「聴く・整理する・一般的な制度を説明する・つなぐ」の4つです。税務相談は無料でも税理士以外は行えず（税理士法52条）、紛争の交渉は弁護士の業務です（弁護士法72条）。'
+      },
+      {
+        id: 2,
+        lesson: '第1回',
+        q: '相談者から預かってはいけない情報はどれですか。',
+        choices: [
+          '暗証番号・パスワード・マイナンバー',
+          '緊急連絡先',
+          'かかりつけ医の名前',
+          '相談に来たきっかけ'
+        ],
+        answer: 0,
+        explanation: '暗証番号、パスワード、マイナンバーは預かってはいけません。個人情報は利用目的を説明して本人の同意を得てから預かり、家族であっても本人の同意なく相談内容を伝えないことが原則です。'
+      },
+      {
+        id: 3,
+        lesson: '第2回',
+        q: '初回相談の最後に行うとよいことはどれですか。',
+        choices: [
+          '次の一歩を1つだけ決める',
+          '遺言の内容を確定させる',
+          'エンディングノートの全項目を埋める',
+          '葬儀社を1社に決める'
+        ],
+        answer: 0,
+        explanation: '初回相談は答えを出す場ではなく困りごとを知る場です。話を要約して確認したうえで、最後に「次の一歩を1つだけ決める」ことが大切です。'
+      },
+      {
+        id: 4,
+        lesson: '第2回',
+        q: 'エンディングノートについて正しいものはどれですか。',
+        choices: [
+          '法的効力はなく、書類の場所を示す案内図として使う',
+          '財産の分け方を書けば遺言の代わりになる',
+          '一度書いたら見直す必要はない',
+          '暗証番号やパスワードもすべて書き込んでおく'
+        ],
+        answer: 0,
+        explanation: 'エンディングノートに遺言のような法的効力はありません。書類の場所を示す案内図として使い、毎年誕生日に15分で見直します。暗証番号やパスワードは書き込まないようにします。'
+      },
+      {
+        id: 5,
+        lesson: '第3回',
+        q: '相続時預貯金口座照会で分かる口座はどれですか。',
+        choices: [
+          'マイナンバーを紐づけた口座',
+          '故人名義のすべての口座',
+          'ネット銀行の口座だけ',
+          '過去10年に取引があった口座'
+        ],
+        answer: 0,
+        explanation: '相続時預貯金口座照会で分かるのはマイナンバーを紐づけた口座だけです。照会で見つからなくても口座がないとは限らないため、通帳や郵便物などを確認し、心当たりの金融機関へ直接照会することも必要です。'
+      },
+      {
+        id: 6,
+        lesson: '第3回',
+        q: '借金を調べるときに開示請求する信用情報機関はどれですか。',
+        choices: [
+          'CIC・JICC・KSCの3機関すべて',
+          'CICだけ',
+          '法務局',
+          '預金保険機構'
+        ],
+        answer: 0,
+        explanation: '借金の調査はCIC・JICC・KSCの3機関すべてに対して行います。なお、個人間の借金は信用情報機関では分からないため、契約書や郵便物も確認します。'
+      },
+      {
+        id: 7,
+        lesson: '第4回',
+        q: '要介護認定の結果は申請から原則何日以内に届きますか。',
+        choices: [
+          '30日',
+          '7日',
+          '90日',
+          '6か月'
+        ],
+        answer: 0,
+        explanation: '市区町村の窓口や地域包括支援センターで申請し、訪問調査と主治医意見書、審査会での判定を経て、原則30日以内に結果が届きます。'
+      },
+      {
+        id: 8,
+        lesson: '第4回',
+        q: '高額介護サービス費の対象にならないものはどれですか。',
+        choices: [
+          '施設の居住費と食費',
+          '介護サービスの自己負担（1割分）',
+          '訪問介護の自己負担',
+          'デイサービスの自己負担'
+        ],
+        answer: 0,
+        explanation: '施設の居住費と食費は高額介護サービス費の対象外です。居住費と食費を軽くする制度としては「負担限度額認定」があり、所得と預貯金の要件を満たす場合に市区町村へ申請します。'
+      },
+      {
+        id: 9,
+        lesson: '第4回',
+        q: 'リビングウィルについて正しいものはどれですか。',
+        choices: [
+          '直接定める法律はなく、必ず実現されるとは限らない',
+          '書面にすれば法的拘束力があり必ず実現される',
+          '「延命はすべて拒否」と一言だけ書くのが望ましい',
+          '一度作ったら見直してはいけない'
+        ],
+        answer: 0,
+        explanation: 'リビングウィルを直接定める法律はなく、必ず実現されるとは限りません。家族や主治医に写しを渡して定期的に見直し、状態と治療を分けて具体的に書いておくことが大切です。'
+      },
+      {
+        id: 10,
+        lesson: '第5回',
+        q: '特別養護老人ホームの入所対象は原則どれですか。',
+        choices: [
+          '要介護3以上',
+          '要支援1以上',
+          '要介護1以上',
+          '自立の人から'
+        ],
+        answer: 0,
+        explanation: '特別養護老人ホームの入所対象は原則として要介護3以上です。長く暮らせる施設ですが、待機があり得ます。'
+      },
+      {
+        id: 11,
+        lesson: '第5回',
+        q: '2024年3月以前から相続を知っていた不動産の相続登記の期限はいつですか。',
+        choices: [
+          '2027年3月31日',
+          '2026年3月31日',
+          '2028年3月31日',
+          '期限はない'
+        ],
+        answer: 0,
+        explanation: '相続登記の過去分の期限は2027年3月31日です（取得を知った日から3年以内が原則）。なお、2028年3月31日は住所・氏名の変更登記の過去分の期限です。'
+      },
+      {
+        id: 12,
+        lesson: '第6回',
+        q: '任意後見契約の効力が始まるのはいつですか。',
+        choices: [
+          '家庭裁判所が任意後見監督人を選任した時',
+          '公正証書で契約した日',
+          '本人が入院した日',
+          '本人が75歳になった日'
+        ],
+        answer: 0,
+        explanation: '任意後見は公正証書で契約しただけでは始まりません。判断能力が低下した後に家庭裁判所へ監督人の選任を申し立て、任意後見監督人が選任された時から効力が開始します。'
+      },
+      {
+        id: 13,
+        lesson: '第6回',
+        q: '本人がした不利な契約を取り消して保護できるのは主にどれですか。',
+        choices: [
+          '法定後見',
+          '財産管理委任契約',
+          '家族信託',
+          '任意後見'
+        ],
+        answer: 0,
+        explanation: '本人が結んでしまった不利な契約の「取消し」による保護ができるのは、主に法定後見です。財産管理委任、任意後見、家族信託には原則として取消権がありません。'
+      },
+      {
+        id: 14,
+        lesson: '第7回',
+        q: '遺留分について正しいものはどれですか。',
+        choices: [
+          '兄弟姉妹と甥・姪には遺留分がない',
+          '兄弟姉妹にも法定相続分の2分の1の遺留分がある',
+          '遺留分の請求に期限はない',
+          '内縁の相手にも遺留分がある'
+        ],
+        answer: 0,
+        explanation: '兄弟姉妹と甥・姪には遺留分がありません。なお、遺留分の請求は相続と侵害を知った時から1年（相続開始から10年）が期限です。'
+      },
+      {
+        id: 15,
+        lesson: '第7回',
+        q: '相続人が妻と子3人の場合、相続税の基礎控除はいくらですか。',
+        choices: [
+          '5,400万円',
+          '4,800万円',
+          '3,600万円',
+          '6,000万円'
+        ],
+        answer: 0,
+        explanation: '相続税の基礎控除は「3,000万円＋600万円×法定相続人の数」で計算します。妻と子3人の計4人なので、3,000万円＋600万円×4＝5,400万円です。'
+      },
+      {
+        id: 16,
+        lesson: '第7回',
+        q: '相続放棄について正しいものはどれですか。',
+        choices: [
+          '相続が始まったと知った時から3か月以内に家庭裁判所へ申し立てる',
+          '相続人同士で「いらない」と伝えれば放棄になる',
+          '期限は10か月以内で税務署に申し出る',
+          '預金を払い戻して自分のために使った後でも必ず放棄できる'
+        ],
+        answer: 0,
+        explanation: '相続放棄は、自分のために相続が始まったと知った時から3か月以内に家庭裁判所へ申し立てます。当事者間で口頭で伝えるだけでは放棄にならず、預金の仮払い分を自分のために使うと放棄できなくなるおそれがあります。'
+      },
+      {
+        id: 17,
+        lesson: '第8回',
+        q: '墓じまい（改葬）で改葬許可証を出すのはどこですか。',
+        choices: [
+          '今の墓地がある市区町村',
+          '新しい納骨先がある市区町村',
+          '本人の住所地の市区町村',
+          '菩提寺'
+        ],
+        answer: 0,
+        explanation: '新しい納骨先の受入証明書と今の墓地の埋蔵証明書をそろえて、今の墓地がある市区町村から改葬許可証の交付を受けます。'
+      },
+      {
+        id: 18,
+        lesson: '第9回',
+        q: '親族と疎遠な単身者が友人に死後を頼みたい場合、友人が死亡届を出せるようにするにはどうしますか。',
+        choices: [
+          '友人を任意後見受任者とする任意後見契約もあわせて結ぶ',
+          '死後事務委任契約だけを結ぶ',
+          'エンディングノートに友人の名前を書く',
+          '友人に通帳と印鑑を預ける'
+        ],
+        answer: 0,
+        explanation: '死後事務の受任者というだけでは死亡届の届出人になれません（戸籍法87条）。任意後見受任者は後見開始前でも死亡届を提出できるため、死後事務委任と任意後見契約をあわせて結ぶ方法があります。'
+      },
+      {
+        id: 19,
+        lesson: '第10回',
+        q: '終身サポート事業者から「寄付が契約の条件」と言われました。適切な対応はどれですか。',
+        choices: [
+          '契約せず、消費者ホットライン（188）などに相談する',
+          'よくあることなのでその場で契約する',
+          '寄付の額を値切ってから契約する',
+          '支援者が代わりに契約書に署名する'
+        ],
+        answer: 0,
+        explanation: '寄付や遺贈が契約の条件になっている場合は要注意です。その場で契約せず、消費者ホットライン（188）や消費生活センターなどに相談しましょう。'
+      },
+      {
+        id: 20,
+        lesson: '第11回',
+        q: '骨折で入院した80歳のDさんについて、息子が「今週中に身元保証会社と契約したい」と焦っています。最初の対応として最も適切なものはどれですか。',
+        choices: [
+          '焦りを受け止め、退院予定日と施設から求められていることを一緒に確認し、病院の医療ソーシャルワーカーにつなぐ',
+          '今週中に契約するよう勧める',
+          '身元保証会社は危険なので契約しないよう断言する',
+          '本人には確認せず息子の希望どおりに進める'
+        ],
+        answer: 0,
+        explanation: '家族の焦りを受け止めつつ即決は避け、退院予定日と施設から求められている役割を一緒に確認し、病院の医療ソーシャルワーカーにつなぐことが大切です。本人の意思も直接確認します。'
+      }
+    ];
+
+    const state = {
+      examineeName: '',
+      items: [],       // シャッフル済み出題リスト
+      answers: {},     // itemIndex -> choiceIndex(表示順)
+      certId: '',
+      pdfBlob: null,
+      pdfUrl: ''
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateCertId(year) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const bytes = new Uint8Array(6);
+      crypto.getRandomValues(bytes);
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[bytes[i] % chars.length];
+      }
+      return `${CONFIG.certPrefix}-${year}-${code}`;
+    }
+
+    function formatJapaneseDate(date) {
+      return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+    }
+
+    function showScreen(screenId) {
+      $('screen-start').classList.add('hidden');
+      $('screen-quiz').classList.add('hidden');
+      $('screen-result').classList.add('hidden');
+      $(screenId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prepareQuiz() {
+      const shuffledQuestions = shuffleArray(QUESTIONS);
+      state.items = shuffledQuestions.map((qObj) => {
+        const taggedChoices = qObj.choices.map((text, idx) => ({
+          text,
+          isCorrect: idx === qObj.answer
+        }));
+        const shuffledChoices = shuffleArray(taggedChoices);
+        return {
+          qObj,
+          choices: shuffledChoices
+        };
+      });
+      state.answers = {};
+      if (state.pdfUrl) {
+        URL.revokeObjectURL(state.pdfUrl);
+        state.pdfUrl = '';
+      }
+      state.pdfBlob = null;
+      state.certId = '';
+
+      renderQuiz();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuiz() {
+      $('quiz-examinee').textContent = `受験者：${state.examineeName}`;
+      const container = $('questions-container');
+      container.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const meta = document.createElement('span');
+        meta.className = 'question-meta';
+        meta.textContent = `第${qIndex + 1}問（${item.qObj.lesson}）`;
+        card.appendChild(meta);
+
+        const title = document.createElement('p');
+        title.className = 'question-title';
+        title.textContent = item.qObj.q;
+        card.appendChild(title);
+
+        const choicesWrap = document.createElement('div');
+        choicesWrap.className = 'choices';
+
+        item.choices.forEach((choice, cIndex) => {
+          const label = document.createElement('label');
+          label.className = 'choice-label';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `q_${qIndex}`;
+          radio.value = String(cIndex);
+          radio.addEventListener('change', () => {
+            state.answers[qIndex] = cIndex;
+            const siblings = choicesWrap.querySelectorAll('.choice-label');
+            siblings.forEach((el) => el.classList.remove('selected'));
+            label.classList.add('selected');
+            updateProgress();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = choice.text;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          choicesWrap.appendChild(label);
+        });
+
+        card.appendChild(choicesWrap);
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      $('progress-text').textContent = `回答済み ${answeredCount} / ${CONFIG.total}`;
+      const submitBtn = $('submit-btn');
+      if (answeredCount === CONFIG.total) {
+        submitBtn.disabled = false;
+        $('submit-hint').textContent = '全20問の回答が完了しました。「採点する」を押して結果を確認してください。';
+      } else {
+        submitBtn.disabled = true;
+        $('submit-hint').textContent = `あと ${CONFIG.total - answeredCount} 問に回答すると「採点する」ボタンが押せるようになります。`;
+      }
+    }
+
+    function wrapTextChars(ctx, text, maxWidth) {
+      const lines = [];
+      let current = '';
+      for (const ch of text) {
+        const test = current + ch;
+        if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+          lines.push(current);
+          current = ch;
+        } else {
+          current = test;
+        }
+      }
+      if (current.length > 0) {
+        lines.push(current);
+      }
+      return lines;
+    }
+
+    async function drawCertificate(score, passedDate, certId) {
+      await document.fonts.ready;
+      const canvas = $('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;   // 2000
+      const H = canvas.height;  // 1414
+      const serifFont = "'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif";
+
+      // 白地
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // 淡い生成りの内側背景
+      ctx.fillStyle = '#fcfbf7';
+      ctx.fillRect(60, 60, W - 120, H - 120);
+
+      // 紺の外枠
+      ctx.strokeStyle = '#1b365d';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+
+      // 金の内枠
+      ctx.strokeStyle = '#a67c32';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(82, 82, W - 164, H - 164);
+
+      // 四隅の装飾ライン
+      const cornerLen = 46;
+      const corners = [
+        [98, 98, 1, 1],
+        [W - 98, 98, -1, 1],
+        [98, H - 98, 1, -1],
+        [W - 98, H - 98, -1, -1]
+      ];
+      ctx.strokeStyle = '#a67c32';
+      ctx.lineWidth = 4;
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * cornerLen);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * cornerLen, cy);
+        ctx.stroke();
+      });
+
+      // 右上：証明番号
+      ctx.fillStyle = '#334155';
+      ctx.font = `600 28px ${serifFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`証明番号 ${certId}`, W - 140, 165);
+
+      // 上部中央：タイトル
+      ctx.fillStyle = '#1b365d';
+      ctx.font = `700 104px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('修　了　証', W / 2, 295);
+
+      // タイトル下の金線
+      ctx.strokeStyle = '#a67c32';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 260, 332);
+      ctx.lineTo(W / 2 + 260, 332);
+      ctx.stroke();
+
+      // サブタイトル
+      ctx.fillStyle = '#475569';
+      ctx.font = `600 36px ${serifFont}`;
+      ctx.fillText(`${CONFIG.courseName}（全11回）`, W / 2, 396);
+
+      // 氏名
+      ctx.fillStyle = '#0f172a';
+      const nameText = `${state.examineeName}　殿`;
+      let nameFontSize = 74;
+      ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      while (ctx.measureText(nameText).width > W - 360 && nameFontSize > 44) {
+        nameFontSize -= 4;
+        ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      }
+      ctx.fillText(nameText, W / 2, 545);
+
+      // 氏名の下線
+      const nameWidth = Math.min(Math.max(ctx.measureText(nameText).width + 80, 560), W - 320);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - nameWidth / 2, 574);
+      ctx.lineTo(W / 2 + nameWidth / 2, 574);
+      ctx.stroke();
+
+      // 本文（1文字ずつ折り返し）
+      const bodyText = `あなたは${CONFIG.courseName}（全11回）の全課程を学び、修了試験に合格されましたので、ここに修了を証します。`;
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `500 42px ${serifFont}`;
+      ctx.textAlign = 'left';
+      const maxBodyWidth = W - 440;
+      const lines = wrapTextChars(ctx, bodyText, maxBodyWidth);
+      const startX = (W - maxBodyWidth) / 2;
+      let currentY = 685;
+      lines.forEach((line) => {
+        ctx.fillText(line, startX, currentY);
+        currentY += 68;
+      });
+
+      // 得点・合格日（左寄せブロック）
+      const metaY = Math.max(currentY + 55, 960);
+      ctx.fillStyle = '#1b365d';
+      ctx.font = `600 38px ${serifFont}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`得点　${score}／${CONFIG.total}問`, startX, metaY);
+      ctx.fillText(`合格日　${formatJapaneseDate(passedDate)}`, startX, metaY + 64);
+
+      // 右下：発行者名と印影風マーク
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 40px ${serifFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(CONFIG.issuerName, W - 260, metaY + 64);
+
+      // 印影風角印
+      const stampX = W - 230;
+      const stampY = metaY - 12;
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(stampX, stampY, 92, 92);
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `700 28px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('終活', stampX + 46, stampY + 40);
+      ctx.fillText('認定', stampX + 46, stampY + 74);
+
+      // 下部注記
+      ctx.fillStyle = '#64748b';
+      ctx.font = `500 24px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('本修了証は民間講座の修了を示すものであり、国家資格や士業の資格ではありません。', W / 2, H - 120);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function buildPdfFromJpeg(jpegBytes, imgW, imgH) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+      const offsets = [0]; // index 1..5 for objects 1..5
+
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteOffset += u8.length;
+      }
+
+      function pushStr(str) {
+        pushBytes(enc.encode(str));
+      }
+
+      // PDF Header + binary comment
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      // Obj 1: Catalog
+      offsets.push(byteOffset);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      // Obj 2: Pages
+      offsets.push(byteOffset);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      // Obj 3: Page (A4 Landscape: 842 x 595 pt)
+      offsets.push(byteOffset);
+      pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n');
+
+      // Obj 4: Contents stream
+      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+      const contentBytes = enc.encode(contentStream);
+      offsets.push(byteOffset);
+      pushStr(`4 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      // Obj 5: Image XObject
+      offsets.push(byteOffset);
+      pushStr(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      // Cross-reference table
+      const xrefOffset = byteOffset;
+      pushStr('xref\n0 6\n');
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        const offStr = String(offsets[i]).padStart(10, '0');
+        pushStr(`${offStr} 00000 n \n`);
+      }
+
+      // Trailer
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function getPdfBlob() {
+      if (state.pdfBlob) {
+        return state.pdfBlob;
+      }
+      const canvas = $('cert-canvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const base64 = dataUrl.split(',')[1];
+      const jpegBytes = base64ToUint8Array(base64);
+      state.pdfBlob = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+      return state.pdfBlob;
+    }
+
+    async function gradeQuiz() {
+      let score = 0;
+      const reviewContainer = $('review-container');
+      reviewContainer.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const chosenIdx = state.answers[qIndex];
+        const chosenChoice = item.choices[chosenIdx];
+        const correctChoice = item.choices.find((c) => c.isCorrect);
+        const isCorrect = Boolean(chosenChoice && chosenChoice.isCorrect);
+        if (isCorrect) {
+          score += 1;
+        }
+
+        const review = document.createElement('div');
+        review.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+
+        const head = document.createElement('div');
+        const badge = document.createElement('span');
+        badge.className = `review-badge ${isCorrect ? 'correct' : 'wrong'}`;
+        badge.textContent = isCorrect ? '正解' : '不正解';
+        head.appendChild(badge);
+
+        const qTitle = document.createElement('strong');
+        qTitle.textContent = `第${qIndex + 1}問（${item.qObj.lesson}）：${item.qObj.q}`;
+        head.appendChild(qTitle);
+        review.appendChild(head);
+
+        const ansBox = document.createElement('div');
+        ansBox.className = 'review-answer';
+        ansBox.innerHTML = '';
+        const yourLine = document.createElement('div');
+        yourLine.textContent = `あなたの回答：${chosenChoice ? chosenChoice.text : '未回答'}`;
+        const correctLine = document.createElement('div');
+        correctLine.style.fontWeight = '700';
+        correctLine.textContent = `正解：${correctChoice.text}`;
+        ansBox.appendChild(yourLine);
+        ansBox.appendChild(correctLine);
+        review.appendChild(ansBox);
+
+        const exp = document.createElement('p');
+        exp.className = 'review-exp';
+        exp.textContent = `解説：${item.qObj.explanation}`;
+        review.appendChild(exp);
+
+        reviewContainer.appendChild(review);
+      });
+
+      const passed = score >= CONFIG.passLine;
+      const banner = $('result-banner');
+      banner.className = `result-banner ${passed ? 'pass' : 'fail'}`;
+      $('result-status').textContent = passed ? '🎉 合格おめでとうございます！' : '惜しくも不合格です';
+      $('result-score').textContent = `${score} / ${CONFIG.total} 問正解`;
+      $('result-message').textContent = passed
+        ? `合格基準（${CONFIG.passLine}問以上）を満たしました。下の修了証をPDFまたは画像で保存できます。`
+        : `合格基準は${CONFIG.passLine}問以上です。下の解説を確認し、「もう一度受験する」から再挑戦できます。`;
+
+      const certSection = $('cert-section');
+      if (passed) {
+        const now = new Date();
+        state.certId = generateCertId(now.getFullYear());
+        $('cert-meta-text').textContent = `受験者：${state.examineeName} ／ 証明番号：${state.certId} ／ 合格日：${formatJapaneseDate(now)}`;
+        certSection.classList.remove('hidden');
+        await drawCertificate(score, now, state.certId);
+      } else {
+        certSection.classList.add('hidden');
+      }
+
+      showScreen('screen-result');
+    }
+
+    $('start-btn').addEventListener('click', () => {
+      const raw = $('examinee-name').value;
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        $('name-error').textContent = 'お名前を入力してください（修了証に印字されます）。';
+        $('examinee-name').focus();
+        return;
+      }
+      if (trimmed.length > 30) {
+        $('name-error').textContent = 'お名前は30文字以内で入力してください。';
+        $('examinee-name').focus();
+        return;
+      }
+      $('name-error').textContent = '';
+      state.examineeName = trimmed;
+      prepareQuiz();
+    });
+
+    $('examinee-name').addEventListener('input', () => {
+      if ($('examinee-name').value.trim()) {
+        $('name-error').textContent = '';
+      }
+    });
+
+    $('submit-btn').addEventListener('click', () => {
+      gradeQuiz();
+    });
+
+    $('retry-btn').addEventListener('click', () => {
+      prepareQuiz();
+    });
+
+    $('download-pdf-btn').addEventListener('click', () => {
+      const blob = getPdfBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `終活マイスター修了証_${state.certId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+
+    $('open-pdf-btn').addEventListener('click', () => {
+      const blob = getPdfBlob();
+      if (state.pdfUrl) {
+        URL.revokeObjectURL(state.pdfUrl);
+      }
+      state.pdfUrl = URL.createObjectURL(blob);
+      window.open(state.pdfUrl, '_blank', 'noopener');
+    });
+
+    $('download-png-btn').addEventListener('click', () => {
+      const canvas = $('cert-canvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `終活マイスター修了証_${state.certId}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  </script>
+</body>
+</html>
